@@ -10,6 +10,7 @@ import {
 	LayoutDashboard,
 	LogOut,
 	Settings2,
+	TriangleAlert,
 	UserRound,
 } from "lucide-react";
 import { AuthNavbar } from "@/src/components/auth/auth-navbar";
@@ -59,6 +60,15 @@ export function ProtectedAppShell({ children }: ProtectedAppShellProps) {
 							<LayoutDashboard aria-hidden="true" className="shrink-0" size={18} />
 							{!isCollapsed && <span className="hidden sm:inline">Dashboard</span>}
 						</Link>
+						<Link
+							aria-current={pathname === "/violations" ? "page" : undefined}
+							aria-label="Violations"
+							className={`mt-1 flex h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${pathname === "/violations" ? "bg-blue-50 text-[#0843ad]" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"}`}
+							href="/violations"
+						>
+							<TriangleAlert aria-hidden="true" className="shrink-0" size={18} />
+							{!isCollapsed && <span className="hidden sm:inline">Violations</span>}
+						</Link>
 					</nav>
 
 					<div className="mt-auto space-y-3 px-3 pb-4">
@@ -93,7 +103,8 @@ export function ProtectedAppShell({ children }: ProtectedAppShellProps) {
 									</button>
 								</div>
 							)}
-							<button
+                            {/* Temporary hide it */}
+							{/* <button
 								aria-expanded={isPreferencesOpen}
 								aria-label="Preferences"
 								className="flex h-11 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
@@ -105,7 +116,7 @@ export function ProtectedAppShell({ children }: ProtectedAppShellProps) {
 							>
 								<Settings2 aria-hidden="true" className="shrink-0" size={18} />
 								{!isCollapsed && <><span className="hidden sm:inline">Preferences</span><ChevronDown aria-hidden="true" className={`ml-auto hidden transition-transform sm:block ${isPreferencesOpen ? "rotate-180" : ""}`} size={15} /></>}
-							</button>
+							</button> */}
 						</div>
 
 						<div className="relative border-t border-slate-200 pt-3">
