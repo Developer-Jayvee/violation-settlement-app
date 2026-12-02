@@ -18,6 +18,6 @@ api.interceptors.request.use(
 );
 
 api.interceptors.response.use(
-	(response) => response?.data,
+	(response) => response,
 	(error: AxiosError) => Promise.reject(error),
 );

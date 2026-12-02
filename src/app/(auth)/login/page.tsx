@@ -8,6 +8,8 @@ import { useForm } from "react-hook-form";
 import { AuthFormCard } from "@/src/components/auth/auth-form-card";
 import { useLoginMutation } from "@/src/hooks/mutations/auth.mutation";
 import { loginSchema, type LoginFormData } from "@/src/types/auth-request.type";
+import { useRouter } from "next/navigation";
+import { useAuthStore } from "@/src/stores/useAuthStore";
 
 const inputClassName = "h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-[#1e3558] outline-none placeholder:text-xs placeholder:font-medium placeholder:tracking-[0.025em] placeholder:text-[#9a9a9a]";
 
@@ -18,11 +20,22 @@ export default function LoginPage() {
 		resolver: zodResolver(loginSchema),
 	});
 	const loginMutation = useLoginMutation();
-
+	const router = useRouter();
+	const storeAuthData = useAuthStore((state) => state.setAuthData)
 	async function onSubmit(data: LoginFormData) {
 		setMessage("");
 		try {
 			const response = await loginMutation.mutateAsync(data);
+			const responseData = response.data;
+			storeAuthData({ 
+				access: responseData.tokens.access, 
+				refresh: responseData.tokens.refresh,
+				user: responseData.user
+			})
+
+			if(response.status) {
+				router.replace('dashboard');
+			}
 			setMessage(response.message || "Signed in successfully.");
 		} catch {
 			setMessage("Unable to sign in. Check your email and password, then try again.");

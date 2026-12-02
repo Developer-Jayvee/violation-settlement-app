@@ -1,9 +1,9 @@
 import { api } from "@/src/lib/client";
-import { APIResponseFormData } from "@/src/types/api-response.type";
+import { APIResponseFormData, LoginResponseData } from "@/src/types/api-response.type";
 import { LoginFormData } from "@/src/types/auth-request.type";
 
 
-export const login = async (data: LoginFormData): Promise<APIResponseFormData> => {
+export const login = async (data: LoginFormData): Promise<APIResponseFormData<LoginResponseData>> => {
     const response = await api.post('auth/login/',data);
     return response?.data
 }

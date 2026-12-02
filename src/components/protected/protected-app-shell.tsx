@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
 	ChevronDown,
 	ChevronLeft,
@@ -14,6 +14,8 @@ import {
 	UserRound,
 } from "lucide-react";
 import { AuthNavbar } from "@/src/components/auth/auth-navbar";
+import { Button } from "../ui/button";
+import { useAuthStore } from "@/src/stores/useAuthStore";
 
 interface ProtectedAppShellProps {
 	children: ReactNode;
@@ -24,7 +26,15 @@ export function ProtectedAppShell({ children }: ProtectedAppShellProps) {
 	const [isCollapsed, setIsCollapsed] = useState(false);
 	const [isPreferencesOpen, setIsPreferencesOpen] = useState(false);
 	const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
-
+	const authStoreLogout = useAuthStore((state) => state.clearStore);
+	const router = useRouter()
+	const logout = () => {
+		try {
+			authStoreLogout();
+		} finally {
+			router.replace('login')
+		}
+	}
 	return (
 		<div className="flex min-h-screen flex-col bg-white text-slate-900">
 			<AuthNavbar variant="protected" />
@@ -129,14 +139,14 @@ export function ProtectedAppShell({ children }: ProtectedAppShellProps) {
 										<p className="truncate text-sm font-medium text-slate-800">Portal User</p>
 										<p className="truncate text-xs text-slate-500">LTMS account</p>
 									</div>
-									<Link
+									<Button
+										onClick={() => logout()}
 										className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-600 transition hover:bg-red-50 hover:text-red-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-red-600"
-										href="/login"
 										role="menuitem"
 									>
 										<LogOut aria-hidden="true" size={16} />
 										Log out
-									</Link>
+									</Button>
 								</div>
 							)}
 							<button
