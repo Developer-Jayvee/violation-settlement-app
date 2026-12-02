@@ -2,6 +2,7 @@
 
 import { ClipboardList } from "lucide-react";
 import type { ViolationModelData } from "@/src/types/models/violation-model.type";
+import { useViolationQueryList } from "@/src/hooks/queries/violation.query";
 
 const dateFormatter = new Intl.DateTimeFormat("en-PH", {
 	day: "numeric",
@@ -16,6 +17,7 @@ const currencyFormatter = new Intl.NumberFormat("en-PH", {
 });
 
 export default function ViolationsTable({ violations }: { violations: ViolationModelData[] }) {
+    const violationListQuery = useViolationQueryList();
 	if (violations.length === 0) {
 		return (
 			<div className="mt-8 rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">

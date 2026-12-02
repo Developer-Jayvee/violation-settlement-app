@@ -4,6 +4,6 @@ import { ViolationModelData } from "@/src/types/models/violation-model.type";
 
 
 export const getViolationList = async (): Promise<APIResponseFormData<Array<ViolationModelData>>> => {
-    const response = await api.get('api/violations/list/');
+    const response = await api.get('violations/list/');
     return response?.data;
 }

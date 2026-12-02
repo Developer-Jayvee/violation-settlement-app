@@ -1,11 +1,14 @@
 import { AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { api } from "./axios";
+import { useAuthStore } from "../stores/useAuthStore";
 
 api.interceptors.request.use(
 	(config: InternalAxiosRequestConfig) => {
+		console.log(useAuthStore.getState().accessToken);
+		
 		const accessToken =
 			typeof window !== "undefined"
-				? window.localStorage.getItem("access_token")
+				? useAuthStore.getState().accessToken
 				: null;
 
 		if (accessToken) {

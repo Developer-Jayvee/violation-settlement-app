@@ -8,17 +8,17 @@ export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
       user: null,
-      accessToken: null,
-      refreshToken: null,
+      accessToken: undefined,
+      refreshToken: undefined,
       setAuthData: ({ access , refresh , user } : { access ?: string; refresh ?: string; user ?: UserModelData }) =>
         set({
-          accessToken: access ?? null,
-          refreshToken: refresh ?? null,
+          accessToken: access ?? undefined,
+          refreshToken: refresh ?? undefined,
           user: user ?? null,
         }),
 
       clearStore: () => {
-        set({ user: null, accessToken: null, refreshToken: null });
+        set({ user: null, accessToken: undefined, refreshToken: undefined });
         useAuthStore.persist.clearStorage();
       },
     }),

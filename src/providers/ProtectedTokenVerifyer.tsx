@@ -11,7 +11,7 @@ export default function ProtectedTokenVerifyer({ children } : { children :  Reac
     const router = useRouter()
     const isVerified = async () => {
         try {
-            if(! accessToken) return null;
+            if(accessToken === null ) router.replace('login')
             const response = await verifyTokenMutation.mutateAsync(accessToken);
             if(! response) {
                 router.replace('login')
@@ -22,10 +22,13 @@ export default function ProtectedTokenVerifyer({ children } : { children :  Reac
     }
     
     useEffect(() => {
-        isVerified()
+        if(accessToken) {
+            isVerified()
+        }
     }, [accessToken]);
 
+
     if(verifyTokenMutation.isError) return null;
-    
+    if(accessToken === undefined) return null;
     return children;
 }
