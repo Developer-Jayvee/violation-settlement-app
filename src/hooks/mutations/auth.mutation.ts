@@ -12,6 +12,6 @@ export const useLoginMutation = () => {
 export const useVerifyToken = () => {
   return useMutation({
     mutationKey: ['verify-token'],
-    mutationFn: (access: string|null) => verifyToken(access)
+    mutationFn: (access: string) => verifyToken(access)
   })
 }

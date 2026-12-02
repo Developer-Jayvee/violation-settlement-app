@@ -11,6 +11,7 @@ export default function ProtectedTokenVerifyer({ children } : { children :  Reac
     const router = useRouter()
     const isVerified = async () => {
         try {
+            if(! accessToken) return null;
             const response = await verifyTokenMutation.mutateAsync(accessToken);
             if(! response) {
                 router.replace('login')

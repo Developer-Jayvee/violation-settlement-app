@@ -1,3 +1,20 @@
+import ViolationsTable from "./_components/violations-table";
+import type { ViolationModelData } from "@/src/types/models/violation-model.type";
+
+const testViolationData: ViolationModelData[] = [
+	{
+		user: {
+			id: "sample-user-001",
+			first_name: "Jordan",
+			last_name: "Reyes",
+			email: "jordan.reyes@example.com",
+		},
+		type: "TV",
+		amount: 1500,
+		violation_date: "2026-11-18",
+	},
+];
+
 export default function ViolationsPage() {
 	return (
 		<section aria-labelledby="violations-heading" className="mx-auto w-full max-w-6xl">
@@ -10,12 +27,7 @@ export default function ViolationsPage() {
 					Review and manage your traffic violation records.
 				</p>
 			</div>
-			<div className="mt-8 rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
-				<h2 className="text-base font-semibold text-slate-800">No violation records to display</h2>
-				<p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
-					Your violation records will appear here when available.
-				</p>
-			</div>
+			<ViolationsTable violations={testViolationData} />
 		</section>
 	);
 }
