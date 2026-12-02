@@ -7,3 +7,9 @@ export const login = async (data: LoginFormData): Promise<APIResponseFormData<Lo
     const response = await api.post('auth/login/',data);
     return response?.data
 }
+
+export const verifyToken = async (access : string | null) => {
+    const data = { token : access };
+    const response = await api.post('auth/token/verify/',data);
+    return response?.data;
+}
