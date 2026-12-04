@@ -8,5 +8,7 @@ export interface ViolationModelData<U = UserModelData> {
     type: ViolationTypes;
     amount: number;
     violation_date: string;
+    paid_at: string;
+    is_paid: boolean;
 
 }

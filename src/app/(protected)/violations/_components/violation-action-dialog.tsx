@@ -19,6 +19,9 @@ interface ViolationActionDialogProps {
 	view: ViolationDialogView;
 	dateFormatter: Intl.DateTimeFormat;
 	currencyFormatter: Intl.NumberFormat;
+	paymentError?: string | null;
+	isPaying?: boolean;
+	onConfirmPayment?: () => void | Promise<void>;
 	onOpenChange: (open: boolean) => void;
 }
 
@@ -27,6 +30,9 @@ export default function ViolationActionDialog({
 	view,
 	dateFormatter,
 	currencyFormatter,
+	paymentError,
+	isPaying = false,
+	onConfirmPayment,
 	onOpenChange,
 }: ViolationActionDialogProps) {
 	return (
@@ -66,9 +72,22 @@ export default function ViolationActionDialog({
 								Pay {currencyFormatter.format(violation.amount)} for this {violation.type} violation.
 							</DialogDescription>
 						</DialogHeader>
+						{paymentError && (
+							<p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
+								{paymentError}
+							</p>
+						)}
 						<DialogFooter>
-							<DialogClose><Button variant="outline">Cancel</Button></DialogClose>
-							<Button className="bg-blue-700 text-white hover:bg-blue-800">Confirm payment</Button>
+							<DialogClose>
+								<Button disabled={isPaying} variant="outline">Cancel</Button>
+							</DialogClose>
+							<Button
+								className="bg-blue-700 text-white hover:bg-blue-800"
+								disabled={isPaying}
+								onClick={onConfirmPayment}
+							>
+								{isPaying ? "Processing..." : "Confirm payment"}
+							</Button>
 						</DialogFooter>
 					</>
 				)}

@@ -25,6 +25,15 @@ export default function ViolationTableRow({
 			<td className="whitespace-nowrap px-6 py-4 text-right font-medium text-slate-900">
 				{currencyFormatter.format(violation.amount)}
 			</td>
+			<td className="whitespace-nowrap px-6 py-4">
+				<span
+					className={violation.is_paid
+						? "inline-flex rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700"
+						: "inline-flex rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700"}
+				>
+					{violation.is_paid ? "Paid" : "Unpaid"}
+				</span>
+			</td>
 			<td className="px-4 py-4 text-center">
 				<ViolationRowActions
 					violation={violation}

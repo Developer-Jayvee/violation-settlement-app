@@ -13,3 +13,8 @@ export const createViolationAPI = async (data: ViolationFormData): Promise<APIRe
     const response = await api.post('violations/create/',data);
     return response?.data;
 }
+
+export const payViolationAPI = async (id : string): Promise<APIResponseFormData> => {
+    const response = await api.put(`violations/pay/${id}/`);
+    return response?.data;
+}
