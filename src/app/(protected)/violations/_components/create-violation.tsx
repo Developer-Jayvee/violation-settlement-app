@@ -4,16 +4,26 @@ import { Button } from "@/src/components/ui/button";
 import { useGlobalDialog } from "@/src/providers/GlobalDialogProvider";
 import { Plus } from "lucide-react";
 import ViolationCreationForm from "./violation-creation-form";
+import { ViolationFormData } from "@/src/types/violation-request.type";
+import { useCreateViolationMutation } from "@/src/hooks/mutations/violation.mutation";
 
 export default function CreateViolation() {
-    const { openDialog } = useGlobalDialog()
+  const { openDialog } = useGlobalDialog()
+  const createViolationMutation = useCreateViolationMutation()
+  const onSubmit = async( data: ViolationFormData) => {
+    try {
+      const response = await createViolationMutation.mutateAsync(data);
+    } catch (error) {
+      
+    }
+  }  
   return (
     <Button
         onClick={() => 
             openDialog({
                 title:' Create Violation',
                 description: "Enter the violation details",
-                content: <ViolationCreationForm onSubmit={() => {}}/>
+                content: <ViolationCreationForm onSubmit={onSubmit}/>
             })
         }
       className="h-10 gap-2 bg-blue-700 px-4 text-white hover:bg-blue-800"
